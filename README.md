@@ -1,96 +1,120 @@
-## React Admin Dashboard
+# React Admin Dashboard
 
-A modern, responsive admin dashboard built with **React**, **Vite**, and **Material UI (MUI)**. It includes reusable layout components, multiple data-driven pages, charts, calendar, notifications, and a basic profile experience suitable as a starting point for real admin panels.
+A modern and responsive admin dashboard built with **React**, **Vite** and **Material UI**.  
+This project is frontend-only and uses mock data to showcase a production-style admin experience.
 
-### Features
+## Live Demo
 
-- **Theming & layout**
-  - Light/dark mode toggle stored in `localStorage`.
-  - Persistent sidebar with collapsible behavior and active-route highlighting.
-  - Top app bar with global search, theme toggle, notifications, settings, and profile entry points.
+`https://react-admin-dashboard-seven-psi.vercel.app/`
 
-- **Core pages**
-  - **Dashboard**: KPI cards and chart sections laid out in three responsive rows.
-  - **Manage Team**: Team members table with role and access level (using MUI Data Grid).
-  - **Contacts**: Contacts table with reusable column/data configuration.
-  - **Invoices**: Invoices/billing table with status and amount columns.
-  - **Create User Form**: Validated user creation form built with `react-hook-form` (first/last name, email, contact, address, role) plus success snackbar.
-  - **Calendar**: FullCalendar integration with event utilities and custom styles.
-  - **FAQ**: Frequently asked questions page using MUI accordions.
-  - **Charts**: Bar, pie, line, and geography charts using the Nivo charting library.
-  - **Notifications**: Notifications page listing recent notifications (currently mock data, easy to replace with real API data).
-  - **Profile**: Simple profile view showing avatar, name, role, email, and basic account actions.
-  - **404 / Not Found**: Fallback route for unknown paths.
+## Screenshots
 
-- **Routing**
-  - Client-side routing powered by `react-router-dom` (`createBrowserRouter` + nested routes in `App.jsx`).
-  - Sidebar navigation and top app bar icons are wired into the router (e.g. notifications bell → `/notifications`, profile icon → `/profile`).
+> Add your own screenshots to the `/screenshots` folder with these filenames.
 
-### Tech Stack
+![Dashboard Dark](screenshots/dashboard-dark.png)  
+![Dashboard Light](screenshots/dashboard-light.png)
 
-- **Frontend**: React 19 + Vite
-- **UI library**: MUI (`@mui/material`, `@mui/icons-material`, `@mui/x-data-grid`)
-- **Charts**: `@nivo/bar`, `@nivo/line`, `@nivo/pie`, `@nivo/geo`
-- **Routing**: `react-router` / `react-router-dom`
-- **Forms**: `react-hook-form`
-- **Calendar**: `@fullcalendar/react` with `daygrid`, `timegrid`, and `interaction`
-- **Tooling**: ESLint 9, Vite dev server and build
+## Demo
 
-### Getting Started
+> Optional demo GIF showing navigation, theme switching, charts and tables.
 
-#### Prerequisites
+![Dashboard Demo](screenshots/demo.gif)
+
+## Features
+
+- **Light / Dark mode** – theme toggle stored in `localStorage`.
+- **Responsive layout** – works across desktop, tablet, and mobile breakpoints.
+- **Sidebar navigation** – collapsible MUI drawer with active route highlighting.
+- **Charts** – Line, Bar, Pie and Geography charts powered by Nivo.
+- **Data tables** – team, contacts and invoices using MUI DataGrid.
+- **Calendar integration** – interactive calendar built with FullCalendar.
+- **Notifications page** – list of recent notifications (mock data).
+- **Notifications dropdown** – quick access to recent events from the app bar bell icon.
+- **User form with validation** – user creation form using React Hook Form + MUI.
+- **Profile page** – simple profile view with avatar and account actions.
+- **Fully component-based architecture** – reusable layout/header/card components.
+
+## Tech Stack
+
+**Frontend**
+- React
+- Vite
+- Material UI (`@mui/material`, `@mui/icons-material`, `@mui/x-data-grid`)
+- React Router (`react-router`, `react-router-dom`)
+- React Hook Form
+- Nivo Charts (`@nivo/bar`, `@nivo/line`, `@nivo/pie`, `@nivo/geo`)
+- FullCalendar (`@fullcalendar/react`, `@fullcalendar/daygrid`, `@fullcalendar/timegrid`, `@fullcalendar/interaction`)
+
+## Project Structure
+
+High-level folders and key files:
+
+- `src/`
+  - `main.jsx` – React entry point, sets up `RouterProvider` and routes.
+  - `App.jsx` – main layout shell (MUI theme provider, app bar, sidebar, and page `Outlet`).
+  - `theme.jsx` – MUI theme configuration and light/dark design tokens.
+- `src/components/`
+  - `CustomAppBar.jsx` – top bar with search, theme toggle, notifications dropdown, settings and profile.
+  - `SideBar.jsx` – collapsible navigation drawer with avatar, role label and grouped links.
+  - `Header.jsx` – reusable page header for titles and subtitles.
+- `src/pages/`
+  - `dashboard/` – dashboard layout rows, KPI cards and supporting mock data.
+  - `team/` – team management table (DataGrid).
+  - `contacts/` – contacts listing with toolbar (DataGrid).
+  - `invoices/` – invoices table with selection and toolbar (DataGrid).
+  - `form/` – user creation form with validation and success snackbar.
+  - `calendar/` – calendar page and event utilities.
+  - `barChart/`, `pieChart/`, `lineChart/`, `geography/` – chart pages that wrap Nivo visualizations.
+  - `notifications/` – full notifications page backed by mock data.
+  - `profile/` – profile overview page.
+  - `notFound/` – 404 fallback page.
+
+The project is organized so that layout pieces live in `components/` and feature pages live in `pages/`, making it easy to extend with new routes and modules.
+
+## Getting Started
+
+### Prerequisites
 
 - Node.js (LTS version recommended)
-- npm or yarn
+- npm (comes with Node) or another package manager like yarn / pnpm
 
-#### Installation
+### Installation
+
+Clone the repository and install dependencies:
 
 ```bash
 npm install
 ```
 
-#### Development
+### Development
+
+Start the Vite development server:
 
 ```bash
 npm run dev
 ```
 
-The app will start on the Vite dev server (by default `http://localhost:5173`).
+By default the app runs at `http://localhost:5173`.
 
-#### Build
+### Production Build
+
+Create an optimized production build:
 
 ```bash
 npm run build
 ```
 
-#### Preview production build
+Preview the production build locally:
 
 ```bash
 npm run preview
 ```
 
-### Project Structure (key files)
+## Customization
 
-- **`src/main.jsx`**: Entry point; sets up `RouterProvider` and the route tree.
-- **`src/App.jsx`**: Shell layout with MUI theme provider, app bar, sidebar, and main content (`Outlet`).
-- **`src/theme.jsx`**: Central theme tokens getter (`getDesignTokens`) with light/dark mode support.
-- **`src/components/CustomAppBar.jsx`**: Top bar with search, theme toggle, notifications and profile navigation.
-- **`src/components/SideBar.jsx`**: Navigation drawer with avatar, role label, and grouped navigation items.
-- **`src/components/Header.jsx`**: Reusable page header for titles and subtitles.
-- **`src/pages/dashboard/*`**: Dashboard rows, stats cards, and data configuration.
-- **`src/pages/team`, `src/pages/contacts`, `src/pages/invoices`**: Table-based management pages with data/config files.
-- **`src/pages/form/Form.jsx`**: User creation form with validation and snackbar success feedback.
-- **`src/pages/calendar/*`**: Calendar view and event utilities.
-- **`src/pages/barChart`, `src/pages/pieChart`, `src/pages/lineChart`, `src/pages/geography`**: Nivo chart pages and supporting data.
-- **`src/pages/notifications/Notifications.jsx`**: Notifications list page.
-- **`src/pages/profile/Profile.jsx`**: Profile overview page.
-- **`src/pages/notFound/NotFound.jsx`**: 404 fallback page and styles.
+- Replace mock data in tables, charts, notifications and profile with your own API data.
+- Extend the MUI theme in `theme.jsx` (colors, typography, component overrides).
+- Add new pages under `src/pages/` and routes in `src/main.jsx`.
+- Wire up real authentication to protect specific routes (e.g. team, invoices, profile).
 
-### Customization Ideas
-
-- Replace mock data in tables, charts, notifications, and profile with data from your API.
-- Extend `getDesignTokens` and MUI theme to add brand colors and typography.
-- Guard certain routes (e.g. team management, invoices) behind authentication and role-based access.
-- Connect the "Edit profile" and "Log out" buttons to your real auth flow.
-
-This project is intended as a clean starting point for building production-ready admin dashboards. Adjust structure, styling, and data sources to match your product needs.
+This project is designed as a polished frontend-only admin dashboard, suitable for portfolios and as a starting point for real-world admin interfaces.

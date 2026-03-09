@@ -4,6 +4,9 @@ import { ResponsivePie } from "@nivo/pie";
 
 const Card = ({ icon, title, subTitle, increase, data, scheme }) => {
   const theme = useTheme();
+  const isPositive = typeof increase === "string" && increase.trim().startsWith("+");
+  const trendArrow = isPositive ? "↑" : "↓";
+
   return (
     <Paper
       sx={{
@@ -12,14 +15,27 @@ const Card = ({ icon, title, subTitle, increase, data, scheme }) => {
         p: 1.5,
         display: "flex",
         justifyContent: "space-between",
+        borderRadius: 2,
+        boxShadow:
+          theme.palette.mode === "dark"
+            ? "0 6px 18px rgba(0,0,0,0.6)"
+            : "0 6px 18px rgba(15,23,42,0.15)",
+        transition: "transform 0.3s ease, box-shadow 0.3s ease",
+        "&:hover": {
+          transform: "scale(1.02)",
+          boxShadow:
+            theme.palette.mode === "dark"
+              ? "0 12px 30px rgba(0,0,0,0.8)"
+              : "0 12px 30px rgba(15,23,42,0.25)",
+        },
       }}
     >
       <Stack gap={1}>
         {icon}
-        <Typography variant="body2" sx={{ fontSize: "13px" }}>
+        <Typography variant="body2" sx={{ fontSize: "13px", fontWeight: 600 }}>
           {title}
         </Typography>
-        <Typography variant="body2" sx={{ fontSize: "13px" }}>
+        <Typography variant="body2" sx={{ fontSize: "13px", color: "text.secondary" }}>
           {subTitle}
         </Typography>
       </Stack>
@@ -160,9 +176,24 @@ const Card = ({ icon, title, subTitle, increase, data, scheme }) => {
                 spacing: 10,
               },
             ]}
+            animate={true}
+            motionConfig="gentle"
           />
         </Box>
-        <Typography variant="body2">{increase}</Typography>
+        <Typography
+          variant="body2"
+          sx={{
+            mt: 0.5,
+            fontWeight: 600,
+            display: "flex",
+            alignItems: "center",
+            gap: 0.5,
+            color: isPositive ? theme.palette.success.main : theme.palette.error.main,
+          }}
+        >
+          {increase}
+          <span style={{ fontSize: 12 }}>{trendArrow}</span>
+        </Typography>
       </Stack>
     </Paper>
   );

@@ -144,7 +144,7 @@ export default function CustomAppBar({ open, handleDrawerOpen, setMode }) {
           <IconButton color="inherit">
             <SettingsOutlinedIcon />
           </IconButton>
-          <IconButton color="inherit">
+          <IconButton color="inherit" onClick={() => navigate("/profile")}>
             <Person2OutlinedIcon />
           </IconButton>
         </Stack>

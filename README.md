@@ -9,14 +9,10 @@ This project is frontend-only and uses mock data to showcase a production-style 
 
 ## Screenshots
 
-> Add your own screenshots to the `/screenshots` folder with these filenames.
-
 ![Dashboard Dark](screenshots/dashboard-dark.png)  
 ![Dashboard Light](screenshots/dashboard-light.png)
 
 ## Demo
-
-> Optional demo GIF showing navigation, theme switching, charts and tables.
 
 ![Dashboard Demo](screenshots/demo.gif)
 

@@ -71,6 +71,7 @@ const Row2 = () => {
         {Transactions.map((item) => {
           return (
             <Paper
+              key={item.txId}
               sx={{
                 mt: 0.4,
                 display: "flex",

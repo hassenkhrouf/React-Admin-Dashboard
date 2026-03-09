@@ -16,10 +16,10 @@ import Calendar from "./pages/calendar/Calendar";
 import FAQ from "./pages/faq/Faq";
 import BarChart from "./pages/barChart/BarChart";
 import PieChart from "./pages/pieChart/PieChart";
-
 import Geography from "./pages/geography/Geography";
 import LineChart from "./pages/lineChart/LineChart";
 import NotFound from "./pages/notFound/NotFound";
+import Notifications from "./pages/notifications/Notifications";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -30,6 +30,7 @@ const router = createBrowserRouter(
       <Route path="invoices" element={<Invoices />} />
       <Route path="form" element={<Form />} />
       <Route path="calendar" element={<Calendar />} />
+      <Route path="notifications" element={<Notifications />} />
       <Route path="faq" element={<FAQ />} />
       <Route path="bar" element={<BarChart />} />
       <Route path="pie" element={<PieChart />} />

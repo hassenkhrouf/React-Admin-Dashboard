@@ -15,6 +15,7 @@ import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 import NotificationsOutlinedIcon from "@mui/icons-material/NotificationsOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import { useNavigate } from "react-router-dom";
 
 const drawerWidth = 240;
 const AppBar = styled(MuiAppBar, {
@@ -74,6 +75,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 }));
 export default function CustomAppBar({ open, handleDrawerOpen, setMode }) {
   const theme = useTheme();
+  const navigate = useNavigate();
   return (
     <AppBar position="fixed" open={open}>
       <Toolbar>
@@ -136,7 +138,7 @@ export default function CustomAppBar({ open, handleDrawerOpen, setMode }) {
               <LightModeOutlinedIcon />
             </IconButton>
           )}
-          <IconButton color="inherit">
+          <IconButton color="inherit" onClick={() => navigate("/notifications")}>
             <NotificationsOutlinedIcon />
           </IconButton>
           <IconButton color="inherit">
